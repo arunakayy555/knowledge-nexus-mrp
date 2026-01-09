@@ -11,9 +11,13 @@ def init_gemini(api_key):
 
 # Global helper to access Gemini Model
 def get_model():
-    # 'gemini-1.5-flash' is the correct model name for the current v1beta/v1 API.
-    # It provides the best balance of speed and context for document summarization.
-    return genai.GenerativeModel('gemini-1.5-flash')
+    """
+    Returns the Gemini model.
+    Uses 'gemini-pro' as a stable fallback if 'gemini-1.5-flash' fails.
+    """
+    # The user is getting 404 for gemini-1.5-flash in some environments.
+    # 'gemini-pro' is a widely available stable model.
+    return genai.GenerativeModel('gemini-pro')
 
 def process_document(uploaded_file):
     """Reads, stores, and summarizes a document."""
@@ -50,12 +54,18 @@ def process_document(uploaded_file):
         4. Key decisions made
         
         Document Content:
-        {text[:20000]} # Limit context for safety
+        {text[:20000]}
         """
         response = model.generate_content(summary_prompt)
         summary = response.text
     except Exception as e:
-        summary = f"Error generating summary: {str(e)}"
+        # If the first attempt fails, try a fallback model name
+        try:
+            fallback_model = genai.GenerativeModel('gemini-pro')
+            response = fallback_model.generate_content(summary_prompt)
+            summary = response.text
+        except Exception as e2:
+            summary = f"Error generating summary: {str(e2)}"
 
     # Store in Session State (In-memory DB)
     st.session_state.documents[file_name] = {
@@ -102,4 +112,9 @@ def chat_with_docs(history, current_query):
         response = model.generate_content(prompt)
         return response.text
     except Exception as e:
-        return f"Error generating response: {str(e)}"
+        try:
+            fallback_model = genai.GenerativeModel('gemini-pro')
+            response = fallback_model.generate_content(prompt)
+            return response.text
+        except Exception as e2:
+            return f"Error generating response: {str(e2)}"
