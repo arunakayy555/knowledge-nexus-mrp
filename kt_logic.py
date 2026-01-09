@@ -11,7 +11,7 @@ def init_gemini(api_key):
 
 # Global helper to access Gemini Model
 def get_model():
-    return genai.GenerativeModel('gemini-1.5-flash') # Or gemini-pro
+    return genai.GenerativeModel('gemini-pro')
 
 def process_document(uploaded_file):
     """Reads, stores, and summarizes a document."""
