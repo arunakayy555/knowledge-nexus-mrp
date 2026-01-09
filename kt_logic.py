@@ -13,11 +13,9 @@ def init_gemini(api_key):
 def get_model():
     """
     Returns the Gemini model.
-    Uses 'gemini-pro' as a stable fallback if 'gemini-1.5-flash' fails.
+    Uses 'gemini-2.0-flash' as it is verified to be available and supports generateContent.
     """
-    # The user is getting 404 for gemini-1.5-flash in some environments.
-    # 'gemini-pro' is a widely available stable model.
-    return genai.GenerativeModel('gemini-pro')
+    return genai.GenerativeModel('gemini-2.0-flash')
 
 def process_document(uploaded_file):
     """Reads, stores, and summarizes a document."""
@@ -59,9 +57,9 @@ def process_document(uploaded_file):
         response = model.generate_content(summary_prompt)
         summary = response.text
     except Exception as e:
-        # If the first attempt fails, try a fallback model name
+        # Fallback to gemini-flash-latest if the specific version fails
         try:
-            fallback_model = genai.GenerativeModel('gemini-pro')
+            fallback_model = genai.GenerativeModel('gemini-flash-latest')
             response = fallback_model.generate_content(summary_prompt)
             summary = response.text
         except Exception as e2:
@@ -113,7 +111,7 @@ def chat_with_docs(history, current_query):
         return response.text
     except Exception as e:
         try:
-            fallback_model = genai.GenerativeModel('gemini-pro')
+            fallback_model = genai.GenerativeModel('gemini-flash-latest')
             response = fallback_model.generate_content(prompt)
             return response.text
         except Exception as e2:
