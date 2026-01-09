@@ -11,7 +11,9 @@ def init_gemini(api_key):
 
 # Global helper to access Gemini Model
 def get_model():
-    return genai.GenerativeModel('gemini-pro')
+    # 'gemini-1.5-flash' is the correct model name for the current v1beta/v1 API.
+    # It provides the best balance of speed and context for document summarization.
+    return genai.GenerativeModel('gemini-1.5-flash')
 
 def process_document(uploaded_file):
     """Reads, stores, and summarizes a document."""
