@@ -13,13 +13,7 @@ st.set_page_config(
 )
 
 # --- Load Environment Variables ---
-# In Replit, secrets are in st.secrets or os.environ
-if "GEMINI_API_KEY" in os.environ:
-    api_key = os.environ["GEMINI_API_KEY"]
-elif "GEMINI_API_KEY" in st.secrets:
-    api_key = st.secrets["GEMINI_API_KEY"]
-else:
-    api_key = None
+api_key = os.environ.get("GEMINI_API_KEY")
 
 # Initialize Gemini
 if api_key:
