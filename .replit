@@ -40,3 +40,6 @@ waitForPort = 5000
 
 [userenv]
 
+[userenv.shared]
+GEMINI_API_KEY = "AIzaSyB3yHRHTqXQPLzwdV8DuVB0i4mqUREJ284"
+
